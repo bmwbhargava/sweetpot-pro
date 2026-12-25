@@ -1,0 +1,289 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile and contact details (PII restricted to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "addresses": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product across drinking water, Agumbe honey, and microgreens.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "nameKn": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "enum": ["water", "honey", "microgreens"] },
+        "description": { "type": "string", "maxLength": 1500 },
+        "descriptionKn": { "type": "string", "maxLength": 1500 },
+        "price": { "type": "number" },
+        "unitLabel": { "type": "string", "maxLength": 60 },
+        "depositAmount": { "type": "number" },
+        "stock": { "type": "number" },
+        "inStock": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "variants": { "type": "array" },
+        "harvestDate": { "type": "string", "maxLength": 40 },
+        "packingDate": { "type": "string", "maxLength": 40 },
+        "storageInstructions": { "type": "string", "maxLength": 400 },
+        "fssaiNumber": { "type": "string", "maxLength": 80 },
+        "manufacturer": { "type": "string", "maxLength": 200 },
+        "packer": { "type": "string", "maxLength": 200 },
+        "netQuantity": { "type": "string", "maxLength": 80 },
+        "batchNumber": { "type": "string", "maxLength": 80 },
+        "bestBefore": { "type": "string", "maxLength": 120 },
+        "ingredients": { "type": "string", "maxLength": 500 },
+        "nutritionInfo": { "type": "string", "maxLength": 600 },
+        "customerCare": { "type": "string", "maxLength": 240 },
+        "isDemo": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "price", "unitLabel", "stock", "inStock", "updatedAt"]
+    },
+    "DeliveryArea": {
+      "title": "DeliveryArea",
+      "description": "Serviceable Karnataka delivery zone and PIN code rules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "nameKn": { "type": "string", "maxLength": 120 },
+        "pinCode": { "type": "string", "maxLength": 10, "pattern": "^[0-9]{6}$" },
+        "city": { "type": "string", "maxLength": 80 },
+        "deliveryCharge": { "type": "number" },
+        "freeAbove": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "pinCode", "city", "deliveryCharge", "active", "updatedAt"]
+    },
+    "DeliveryStaff": {
+      "title": "DeliveryStaff",
+      "description": "Registered delivery personnel profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "zone": { "type": "string", "maxLength": 100 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "phone", "active", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order and booking record.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 500 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "areaName": { "type": "string", "maxLength": 100 },
+        "deliveryDate": { "type": "string", "maxLength": 40 },
+        "timeSlot": { "type": "string", "maxLength": 60 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "depositTotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "razorpay", "whatsapp"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "cod", "verification_pending", "paid", "refunded", "failed"] },
+        "razorpayOrderId": { "type": "string", "maxLength": 100 },
+        "razorpayPaymentId": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "packed", "out_for_delivery", "delivered", "cancelled"] },
+        "assignedTo": { "type": "string", "maxLength": 128 },
+        "assignedName": { "type": "string", "maxLength": 120 },
+        "cashCollected": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerPhone", "address", "pinCode", "items", "subtotal", "total", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Recurring 20L water can or weekly fresh microgreens subscription.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerPhone": { "type": "string", "maxLength": 20 },
+        "type": { "type": "string", "enum": ["water", "microgreens"] },
+        "frequency": { "type": "string", "enum": ["daily", "alternate_day", "weekly"] },
+        "quantity": { "type": "number" },
+        "varieties": { "type": "array" },
+        "sizeLabel": { "type": "string", "maxLength": 60 },
+        "deliveryDay": { "type": "string", "maxLength": 40 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "address": { "type": "string", "maxLength": 500 },
+        "pinCode": { "type": "string", "maxLength": 10 },
+        "estimatedMonthlyBill": { "type": "number" },
+        "extraCansRequested": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "paused", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "type", "frequency", "quantity", "startDate", "address", "estimatedMonthlyBill", "status", "createdAt", "updatedAt"]
+    },
+    "MonthlyBill": {
+      "title": "MonthlyBill",
+      "description": "Monthly water-can statement and outstanding balance managed by admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "monthLabel": { "type": "string", "maxLength": 40 },
+        "cansDelivered": { "type": "number" },
+        "amount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "outstanding": { "type": "number" },
+        "status": { "type": "string", "enum": ["unpaid", "partial", "paid"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "monthLabel", "cansDelivered", "amount", "paidAmount", "outstanding", "status", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon configured by admin.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percent", "fixed"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrder", "active", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product review.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 800 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Contact form enquiry submitted by visitors.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "contacted", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "message", "status", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global business configuration managed by admin.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "businessHours": { "type": "string", "maxLength": 200 },
+        "waterCanDeposit": { "type": "number" },
+        "gstPercent": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "defaultDeliveryCharge": { "type": "number" },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "fssaiNumber": { "type": "string", "maxLength": 80 },
+        "customerCareEmail": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "waterCanDeposit", "gstPercent", "freeDeliveryThreshold", "whatsappNumber", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin role marker document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles (owner and admin read/write only)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin roster; never writable by clients."
+    },
+    "/deliveryStaff/{userId}": {
+      "schema": { "$ref": "#/entities/DeliveryStaff" },
+      "description": "Delivery staff accounts managed by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public product catalog; admin-only writes."
+    },
+    "/deliveryAreas/{areaId}": {
+      "schema": { "$ref": "#/entities/DeliveryArea" },
+      "description": "Public serviceable PIN codes and charges; admin-only writes."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons validated on checkout; admin-only writes."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders scoped by userId or assignedTo delivery staff."
+    },
+    "/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Recurring water and microgreens subscriptions."
+    },
+    "/monthlyBills/{billId}": {
+      "schema": { "$ref": "#/entities/MonthlyBill" },
+      "description": "Customer monthly water-can billing statements."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "Contact form enquiries."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store settings; admin-only writes."
+    }
+  }
+}
